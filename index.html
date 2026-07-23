@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Yıldız Pırlanta | Işıltının En Saf Hali</title>
+  
+  <!-- Tarayıcı Sekme Logosu (Favicon) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💎</text></svg>">
+
+  <style>
+    /* Temel Sıfırlama ve Genel Stiller */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Georgia', 'Times New Roman', serif;
+    }
+
+    body {
+      background-color: #0b0b0b;
+      color: #f5f5f5;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    /* Üst Duyuru Bandı */
+    .top-bar {
+      background-color: #1a1a1a;
+      color: #d4af37;
+      text-align: center;
+      padding: 8px;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      border-bottom: 1px solid #333;
+    }
+
+    /* Header / Navigasyon */
+    header {
+      background-color: #000;
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid #222;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    /* Görsel Logo Stili */
+    .site-logo {
+      height: 50px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    nav ul {
+      display: flex;
+      list-style: none;
+      gap: 30px;
+    }
+
+    nav ul li a {
+      font-size: 0.9rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    nav ul li a:hover {
+      color: #d4af37;
+    }
+
+    .nav-icons {
+      display: flex;
+      gap: 20px;
+      font-size: 1.1rem;
+    }
+
+    /* Hero (Karşılama) Alanı */
+    .hero {
+      height: 75vh;
+      background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.75)), 
+                  url('https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=1600') center/cover no-repeat;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 0 20px;
+    }
+
+    .hero h1 {
+      font-size: 3.2rem;
+      letter-spacing: 4px;
+      margin-bottom: 15px;
+      font-weight: 300;
+    }
+
+    .hero p {
+      font-size: 1.1rem;
+      color: #ccc;
+      margin-bottom: 30px;
+      letter-spacing: 2px;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      padding: 14px 38px;
+      background-color: transparent;
+      color: #d4af37;
+      border: 1px solid #d4af37;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      font-size: 0.85rem;
+      transition: all 0.4s ease;
+      cursor: pointer;
+    }
+
+    .btn-gold:hover {
+      background-color: #d4af37;
+      color: #000;
+      box-shadow: 0 0 15px rgba(212, 175, 55, 0.4);
+    }
+
+    /* Ürün Öne Çıkanlar (Koleksiyon) */
+    .featured {
+      padding: 80px 50px;
+      text-align: center;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+    }
+
+    .section-subtitle {
+      color: #888;
+      font-size: 0.95rem;
+      margin-bottom: 50px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 30px;
+    }
+
+    .product-card {
+      background-color: #141414;
+      border: 1px solid #222;
+      padding: 20px;
+      text-align: center;
+      transition: transform 0.3s, border-color 0.3s;
+    }
+
+    .product-card:hover {
+      transform: translateY(-5px);
+      border-color: #d4af37;
+    }
+
+    .product-img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      margin-bottom: 20px;
+      border-radius: 4px;
+    }
+
+    .product-card h3 {
+      font-size: 1rem;
+      font-weight: normal;
+      margin-bottom: 10px;
+      letter-spacing: 1px;
+    }
+
+    .price {
+      color: #d4af37;
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 15px;
+    }
+
+    /* Footer */
+    footer {
+      background-color: #050505;
+      padding: 30px 50px;
+      text-align: center;
+      border-top: 1px solid #1a1a1a;
+      color: #666;
+      font-size: 0.85rem;
+    }
+
+    footer p {
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Üst Duyuru Bandı -->
+  <div class="top-bar">
+    YILDIZ PIRLANTA ÖZEL KOLEKSİYONUNDA %20 İNDİRİM | ÜCRETSİZ SİGORTALI KARGO
+  </div>
+
+  <!-- Header / Menü -->
+  <header>
+    <a href="#">
+      <!-- Logo görselinizin dosya adını src içerisine yazın -->
+      <img src="logo.png.jpeg" alt="Yıldız Pırlanta Kadir Yıldız" class="site-logo">
+    </a>
+    
+    <nav>
+      <ul>
+        <li><a href="#">Tektaş</a></li>
+        <li><a href="#">Beştaş</a></li>
+        <li><a href="#">Pırlanta Kolye</a></li>
+        <li><a href="#">Küpe</a></li>
+        <li><a href="#">Aksesuarlar</a></li>
+      </ul>
+    </nav>
+    
+    <div class="nav-icons">
+      <a href="#" title="Ara">🔍</a>
+      <a href="#" title="Favoriler">❤️</a>
+      <a href="#" title="Sepetim">🛒</a>
+    </div>
+  </header>
+
+  <!-- Hero Karşılama Alanı -->
+  <section class="hero">
+    <h1>Sonsuz Işıltı, Eşsiz Zarafet</h1>
+    <p>Yıldız Pırlanta'nın ustalıkla işlenmiş özel koleksiyonunu keşfedin.</p>
+    <a href="#koleksiyon" class="btn-gold">Koleksiyonu İncele</a>
+  </section>
+
+  <!-- Öne Çıkan Ürünler -->
+  <section class="featured" id="koleksiyon">
+    <h2 class="section-title">En Çok Tercih Edilenler</h2>
+    <p class="section-subtitle">Aşkınızı Yıldız Pırlanta'nın en özel tasarımlarıyla taçlandırın.</p>
+
+    <div class="product-grid">
+      
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1603561591411-07134e71a2a9?q=80&w=500" alt="Pırlanta Tektaş Yüzük" class="product-img">
+        <h3>0.50 Karat Tektaş Yüzük</h3>
+        <div class="price">₺42.500</div>
+        <button class="btn-gold">Sepete Ekle</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?q=80&w=500" alt="Pırlanta Baget Kolye" class="product-img">
+        <h3>Baget Pırlanta Kolye</h3>
+        <div class="price">₺28.900</div>
+        <button class="btn-gold">Sepete Ekle</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1605100804763-247f67b3557e?q=80&w=500" alt="Pırlanta Beştaş Yüzük" class="product-img">
+        <h3>1.00 Karat Beştaş Yüzük</h3>
+        <div class="price">₺65.000</div>
+        <button class="btn-gold">Sepete Ekle</button>
+      </div>
+
+      <div class="product-card">
+        <img src="https://images.unsplash.com/photo-1630019852942-f89202989a59?q=80&w=500" alt="Pırlanta Su Yolu Bileklik" class="product-img">
+        <h3>Su Yolu Pırlanta Bileklik</h3>
+        <div class="price">₺54.200</div>
+        <button class="btn-gold">Sepete Ekle</button>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Yıldız Pırlanta. Tüm Hakları Saklıdır.</p>
+  </footer>
+
+</body>
+</html>
